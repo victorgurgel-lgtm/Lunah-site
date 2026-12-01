@@ -144,24 +144,70 @@ function initBurger() {
   });
 }
 
+/* Lançamentos com página individual */
+const featuredGlasses = new Set(['Lyra', 'Maia', 'Sirius', 'Vela', 'Stella', ...launches.map(product => product.name)]);
+const eyewearPhotography = {
+  Lyra: { onModel: 'lyra-no-rosto.webp' },
+  Maia: { onModel: 'maia-no-rosto.webp' },
+  Sirius: { onModel: 'sirius-no-rosto.webp' },
+  Vela: { onModel: 'vela-no-rosto.webp' },
+  Stella: { onModel: 'stella-no-rosto.webp' },
+  Rubia: { onModel: 'rubia-no-rosto.webp' },
+  Sienna: { onModel: 'sienna-no-rosto.webp' },
+  Ione: { onModel: 'ione-no-rosto.webp' },
+  Rosalie: { onModel: 'rosalie-no-rosto.webp' },
+  Saffira: { onModel: 'saffira-no-rosto.webp' },
+  Livia: { onModel: 'livia-no-rosto.webp' },
+  Niebla: { onModel: 'niebla-no-rosto.webp' },
+  Coralie: { onModel: 'coralie-no-rosto.webp' },
+  Amara: { onModel: 'amara-no-rosto.webp' },
+  // Retratos editoriais para avaliação antes de publicar.
+};
+
+function galleryFor(product) {
+  const photos = eyewearPhotography[product.name];
+  return [
+    { src: product.images[0], label: 'Frente' },
+    ...(product.images[1] ? [{ src: product.images[1], label: 'Lateral' }] : []),
+    ...(photos?.onModel ? [{ src: photos.onModel, label: 'Simulação no rosto' }] : []),
+    ...(photos?.extra || []),
+    { src: product.images[0], label: 'Detalhe da armação', detail: true },
+  ];
+}
+
+function productUrl(product) {
+  return `?produto=${product.name.toLowerCase()}`;
+}
+
+function featuredCardPhotos(product) {
+  return galleryFor(product).filter(photo => ['Frente', 'Lateral', 'Simulação no rosto'].includes(photo.label));
+}
+
 /* CARD */
 function card(p, i, col) {
   const isG = p.type==='glasses';
   const badge = (col === 'launches' || NOVO.has(p.name)) ? '<span class="pcard-badge badge-novo">Novo</span>' : '';
   const priceLabel = `<strong>${blackWeek ? offerPrice(isG) : (isG ? 'R$99' : 'R$69')}</strong>`;
-  const hover = (isG && p.images[1]) ? `data-hover="${p.images[1]}" data-def="${p.images[0]}"` : '';
-  return `<div class="pcard" data-col="${col}" data-i="${i}" data-shape="${p.shape||''}">
+  const featured = featuredGlasses.has(p.name);
+  const hover = (!featured && isG && p.images[1]) ? `data-hover="${p.images[1]}" data-def="${p.images[0]}"` : '';
+  const tag = featured ? 'a' : 'div';
+  const link = featured ? `href="${productUrl(p)}"` : '';
+  const images = featured ? featuredCardPhotos(p).map(({src, label}, index) =>
+    `<img class="pcard-photo pcard-photo-${index}" src="${src}" alt="${index ? '' : p.name + ' — ' + label}" loading="lazy">`
+  ).join('') : `<img src="${p.images[0]}" alt="${p.name}" loading="lazy">`;
+  return `<${tag} class="pcard${featured ? ' pcard-featured' : ''}${featured && !p.images[1] ? ' pcard-no-side' : ''}" ${link} data-col="${col}" data-i="${i}" data-shape="${p.shape||''}">
     ${badge}
     <div class="pcard-img" ${hover}>
-      <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+      ${images}
+      ${featured && eyewearPhotography[p.name]?.onModel ? '<span class="pcard-simulation">Simulação</span>' : ''}
     </div>
     <div class="pcard-info">
       <span class="pcard-tag">${p.line}</span>
       <div class="pcard-name">${p.name}</div>
       <div class="pcard-price"><span>${isG?'Óculos':'Pulseira'}</span>${priceLabel}</div>
     </div>
-    <div class="pcard-arrow">→</div>
-  </div>`;
+    <div class="pcard-arrow" aria-hidden="true">→</div>
+  </${tag}>`;
 }
 
 /* RENDER */
@@ -182,6 +228,7 @@ function renderAll() {
       <div class="pgrid">${launches.map((product, index) => card(product, index, 'launches')).join('')}</div>
     </section>`);
   document.querySelectorAll('.pcard').forEach(el=>{
+    if (el.matches('.pcard-featured')) return;
     el.onclick = ()=>openModal(el.dataset.col, +el.dataset.i);
     const wrap = el.querySelector('.pcard-img[data-hover]');
     if (wrap) {
@@ -205,7 +252,7 @@ function initFilter() {
 }
 
 /* MODAL */
-function openModal(col, idx) {
+function openModal(col, idx, individual = false) {
   const all = {glasses, colors, vision, atelier, launches};
   const p = all[col][idx];
   document.getElementById('modalTag').textContent = p.line;
@@ -225,27 +272,48 @@ function openModal(col, idx) {
   payBtn.style.display = payLink ? '' : 'none';
   if (payLink) payBtn.href = payLink;
   const img = document.getElementById('modalImg');
-  img.src = p.images[0];
-  document.getElementById('modalThumbs').innerHTML = p.images.map((s,i)=>
-    `<button class="${i===0?'active':''}" data-src="${s}"><img src="${s}" alt="${p.name}"></button>`).join('');
-  document.querySelectorAll('#modalThumbs button').forEach(b=>b.onclick=()=>{
-    img.src=b.dataset.src;
-    document.querySelectorAll('#modalThumbs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-  });
+  const photos = individual ? galleryFor(p) : p.images.map((src, index) => ({
+    src,
+    label: p.type === 'glasses' && index < 2 ? ['Frente', 'Lateral'][index] : `Foto ${index + 1}`,
+  }));
+  const thumbs = document.getElementById('modalThumbs');
+  const caption = document.getElementById('modalCaption');
+  thumbs.innerHTML = photos.map(({src, label, detail}) => `
+    <button type="button" aria-label="${label}" aria-pressed="false">
+      <img src="${src}" alt="" class="${detail ? 'close-up' : ''}">
+      ${individual ? `<span>${label}</span>` : ''}
+    </button>`).join('');
+  const buttons = [...thumbs.querySelectorAll('button')];
+  function selectPhoto(index) {
+    const {src, label, detail} = photos[index];
+    img.src = src;
+    img.alt = `${p.name} — ${label}`;
+    img.classList.toggle('close-up', Boolean(detail));
+    caption.textContent = label;
+    buttons.forEach((button, i) => {
+      button.classList.toggle('active', i === index);
+      button.setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  buttons.forEach((button, index) => button.onclick = () => selectPhoto(index));
+  selectPhoto(0);
   // related
-  const siblings = all[col].filter((_,i)=>i!==idx).slice(0,5);
+  const siblings = all[col].filter((product, i) =>
+    i !== idx && (!individual || featuredGlasses.has(product.name))).slice(0, 5);
   const relWrap = document.getElementById('modalRelated');
   if (siblings.length) {
     relWrap.innerHTML = `<p>Veja também</p><div class="related-row">${siblings.map(r=>{
       const ri = all[col].indexOf(r);
+      if (featuredGlasses.has(r.name)) {
+        return `<a class="rel-card" href="${productUrl(r)}"><img src="${r.images[0]}" alt=""><span>${r.name}</span></a>`;
+      }
       return `<div class="rel-card" data-col="${col}" data-ri="${ri}"><img src="${r.images[0]}" alt="${r.name}"><span>${r.name}</span></div>`;
     }).join('')}</div>`;
-    relWrap.querySelectorAll('.rel-card').forEach(rc=>rc.onclick=()=>openModal(rc.dataset.col,+rc.dataset.ri));
+    relWrap.querySelectorAll('.rel-card[data-ri]').forEach(rc=>rc.onclick=()=>openModal(rc.dataset.col,+rc.dataset.ri));
   } else relWrap.innerHTML='';
   document.getElementById('modal').classList.add('open');
   document.getElementById('modal').setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
+  if (!individual) document.body.style.overflow='hidden';
 }
 
 /* FADE-UP */
@@ -296,11 +364,26 @@ if (blackWeek) {
 }
 
 /* INIT */
-initHero();
-initNav();
-initBurger();
-renderAll();
-initFilter();
-initFade();
+const requestedProduct = new URLSearchParams(window.location.search).get('produto');
+const featuredCollection = launches.some(product => product.name.toLowerCase() === requestedProduct) ? 'launches' : 'glasses';
+const featuredProducts = featuredCollection === 'launches' ? launches : glasses;
+const featuredIndex = featuredProducts.findIndex(product =>
+  featuredGlasses.has(product.name) && product.name.toLowerCase() === requestedProduct);
 initWa();
-initModal();
+if (featuredIndex >= 0) {
+  document.body.classList.add('product-page');
+  document.title = `${featuredProducts[featuredIndex].name} | Lunah`;
+  document.getElementById('modal').setAttribute('role', 'main');
+  if (featuredCollection === 'launches') {
+    document.querySelector('.product-back').setAttribute('href', './#lancamentos');
+  }
+  openModal(featuredCollection, featuredIndex, true);
+} else {
+  initHero();
+  initNav();
+  initBurger();
+  renderAll();
+  initFilter();
+  initFade();
+  initModal();
+}
