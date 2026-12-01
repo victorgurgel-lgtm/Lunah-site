@@ -209,11 +209,13 @@
   </main>
 
   <!-- MODAL -->
-  <div class="modal" id="modal" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-inner">
-      <button class="modal-close" id="modalClose">✕</button>
+      <a class="product-back" href="./#collection">← Voltar à coleção</a>
+      <button class="modal-close" id="modalClose" aria-label="Fechar produto">✕</button>
       <div class="modal-gallery">
-        <img id="modalImg" alt="Produto Lunah" />
+        <div class="gallery-stage"><img id="modalImg" alt="Produto Lunah" /></div>
+        <p class="gallery-caption" id="modalCaption" aria-live="polite"></p>
         <div class="modal-thumbs" id="modalThumbs"></div>
       </div>
       <div class="modal-info">
