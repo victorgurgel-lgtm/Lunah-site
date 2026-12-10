@@ -20,7 +20,6 @@ const launches = [["Rubia", ["data:image/webp;base64,UklGRkwNAABXRUJQVlA4IEANAAB
 const BANNERS = [
   {img:'banner-combo-2oculos.jpg',tag:'Lunah Collection',h:'Dois olhares,<br>um mesmo <em>estilo</em>',p:'2 óculos por R$189. Frete grátis para todo o Brasil.',cta:'Ver combo',msg:'Olá! Quero o combo 2 óculos por R$189.'},
   {img:'banner-combo-oculos-pulseira.jpg',tag:'Lunah Atelier',h:'O presente<br><em>completo</em>',p:'Óculos + Pulseira Olho de Tigre por R$149.',cta:'Montar combo',msg:'Olá! Quero o combo Óculos + Pulseira por R$149.'},
-  {img:'banner-oculos-preco.jpg',tag:'Lunah',h:'Design que<br><em>marca</em> presença',p:'Óculos com design editorial. R$99 à vista ou em até 12x.',cta:'Ver coleção',msg:'Olá! Quero comprar um óculos Lunah.'},
   {img:'banner-atelier-pulseiras.jpg',tag:'Lunah Atelier',h:'Energia que<br><em>transforma</em>',p:'Pulseiras com pedras naturais. R$69 ou em até 12x.',cta:'Ver pulseiras',msg:'Olá! Quero conhecer as pulseiras Lunah Atelier.'},
   {img:'banner-colors-sunrise.jpg',tag:'Lunah Colors',h:'Cores que<br><em>definem</em> você',p:'Lentes coloridas e armações sem aro com presença.',cta:'Descobrir',msg:'Olá! Quero conhecer a linha Lunah Colors.'},
   {img:'banner-grade-oculos.jpg',tag:'Lunah Vision',h:'Grau com<br><em>sofisticação</em>',p:'Armações de grau com design editorial Lunah.',cta:'Ver Vision',msg:'Olá! Quero conhecer a Lunah Vision.'},
