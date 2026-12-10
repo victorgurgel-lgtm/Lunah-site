@@ -258,7 +258,7 @@ function openModal(col, idx, individual = false) {
   }
   document.getElementById('modalWa').href = wa(blackWeek ? `Olá! Quero comprar ${p.name} na Black Week por ${offerPrice(isGlasses)}${isGlasses ? ' com frete grátis para São Paulo' : ''}.` : `Olá! Quero comprar o modelo ${p.name} da Lunah.`);
   const payBtn = document.getElementById('modalPay');
-  const payLink = blackWeek ? null : PAY[p.name];
+  const payLink = blackWeek ? null : (PAY[p.name] || PAY[p.name.split(' | ')[0]]);
   payBtn.style.display = payLink ? '' : 'none';
   if (payLink) payBtn.href = payLink;
   const img = document.getElementById('modalImg');
