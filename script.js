@@ -6,7 +6,7 @@ const PAY = {
 };
 
 const PROMO = new Set(['Aurus','Aurus II','Orion']);
-const NOVO  = new Set(['Lyra','Maia','Sirius','Vela','Stella','Eclat Noir','Astra III','Aurora','Aurora II','Celeste','Celeste II','Elara','Elara II','Nyra','Nyra II']);
+const NOVO  = new Set(['Lyra','Maia','Sirius','Vela','Eclat Noir','Astra III','Aurora','Aurora II','Celeste','Celeste II','Nyra','Nyra II']);
 
 const now = Date.now();
 const blackWeek = now >= Date.parse('2026-11-23T00:00:00-03:00') &&
@@ -42,21 +42,16 @@ const glasses = [
   ['Maia','Novo lançamento','Geométrico dourado com lente marrom e ponteira tartaruga.','maia-front','maia-side','gatinho'],
   ['Sirius','Novo lançamento','Hexagonal dourado com lente marrom escura.','sirius-front','sirius-side','quadrado'],
   ['Vela','Novo lançamento','Dourado alongado com lente marrom clara.','vela-front','vela-side','gatinho'],
-  ['Stella','Novo lançamento','Rimless oval com hastes douradas marcantes.','stella-front','stella-side','oval'],
   ['Eclat Noir','Oval marcante','Armação oval preta com detalhe dourado elegante.','eclat-noir-front','eclat-noir-side','oval'],
   ['Astra III','Cat-eye moderno','Cat-eye azul escuro com linhas afiadas.','astra-iii-front','astra-iii-side','gatinho'],
-  ['Orbit','Top seller','Design forte e moderno com presença premium.','orbit-front','orbit-side','quadrado'],
   ['Eclipse','Versátil','Preto versátil, elegante e indispensável.','eclipse-front','eclipse-side','oval'],
   ['Solaris','Equilíbrio','Tartaruga com lente rosada: estilo e leveza.','solaris-front','solaris-side','oval'],
   ['Nova II','Seguro e marcante','Preto total com linhas fortes.','nova-ii-front','nova-ii-side','quadrado'],
-  ['Atria','Elegância moderna','Preto sofisticado com detalhe metálico.','atria-front','atria-side','quadrado'],
-  ['Halo','Produto desejo','Tom translúcido quente e design refinado.','halo-front','halo-side','oval'],
   ['Luna II','Identidade Lunah','Lentes rosadas com formato marcante.','luna-ii-front','luna-ii-side','oval'],
   ['Aurus','Impacto','Lente vermelha: atitude e sofisticação.','aurus-front','aurus-side','quadrado'],
   ['Aurus II','Premium urbano','Linhas arquitetônicas e visual moderno.','aurus-ii-front','aurus-ii-side','quadrado'],
   ['Solaris II','Leve e sofisticado','Translúcido em tons quentes e atemporal.','solaris-ii-front','solaris-ii-side','oval'],
   ['Sunrise','Clássico','Tartaruga atemporal com lente degradê.','sunrise-front','sunrise-side','oval'],
-  ['Sunrise II','Suave e moderno','Translúcido claro com visual clean.','sunrise-ii-front','sunrise-ii-side','oval'],
   ['Aura','Presença','Tartaruga refinada com personalidade.','aura-front','aura-side','oval'],
   ['Gemini','Versátil','Preto clássico com linhas femininas.','gemini-front','gemini-side','oval'],
   ['Libra','Delicado','Metal dourado leve com toque de joia.','libra-front','libra-side','oval'],
@@ -64,15 +59,12 @@ const glasses = [
   ['Vega II','Clássico moderno','Aviador feminino leve e sofisticado.','vega-ii-front','vega-ii-side','aviador'],
   ['Selene','Elegante estruturado','Tartaruga marcante e feminina.','selene-front','selene-side','oval'],
   ['Nova','Fashion','Linhas ousadas e alto impacto visual.','nova-front','nova-side','quadrado'],
-  ['Taurus','Impacto','Vermelho translúcido com presença e atitude.','taurus-front','taurus-side','redondo'],
   ['Nero','Sensual','Tom profundo e linhas fluidas.','nero-front','nero-side','oval'],
   ['Eclipse II','Design premium','Translúcido com haste geométrica.','eclipse-ii-front','eclipse-ii-side','oval'],
   ['Orion','Diferenciação','Formato octogonal fora do comum.','orion-front','orion-side','quadrado'],
 ].map(([name,line,desc,f,s,shape])=>({type:'glasses',name,line,desc,shape,price:'<strong>R$99</strong> à vista<br>ou em até <strong>12x</strong>',bullets:['Proteção UV400','Acabamento premium','Design exclusivo Lunah'],images:[`${f}.jpg`,`${s}.jpg`]}));
 
 const colors = [
-  ['Elara','Sem aro · Degradê','Armação sem aro dourada com lente degradê acinzentada.','elara-front','elara-side'],
-  ['Elara II','Sem aro · Rosa','Lente rosada e haste rose gold com personalidade.','elara-ii-front','elara-ii-side'],
   ['Nyra','Oval · Champagne','Oval sem aro com lente champagne minimalista.','nyra-front','nyra-side'],
   ['Nyra II','Oval · Rosa','Lente rosada e haste rose gold icônica.','nyra-ii-front','nyra-ii-side'],
 ].map(([name,line,desc,f,s])=>({type:'glasses',name,line,desc,shape:'oval',price:'<strong>R$99</strong> à vista<br>ou em até <strong>12x</strong>',bullets:['Proteção UV400','Armação sem aro','Design exclusivo Lunah'],images:[`${f}.jpg`,`${s}.jpg`]}));
@@ -144,13 +136,12 @@ function initBurger() {
 }
 
 /* Lançamentos com página individual */
-const featuredGlasses = new Set(['Lyra', 'Maia', 'Sirius', 'Vela', 'Stella', ...launches.map(product => product.name)]);
+const featuredGlasses = new Set(['Lyra', 'Maia', 'Sirius', 'Vela', ...launches.map(product => product.name)]);
 const eyewearPhotography = {
   Lyra: { onModel: 'lyra-no-rosto.webp' },
   Maia: { onModel: 'maia-no-rosto.webp' },
   Sirius: { onModel: 'sirius-no-rosto.webp' },
   Vela: { onModel: 'vela-no-rosto.webp' },
-  Stella: { onModel: 'stella-no-rosto.webp' },
   Rubia: { onModel: 'rubia-no-rosto.webp' },
   Sienna: { onModel: 'sienna-no-rosto.webp' },
   Ione: { onModel: 'ione-no-rosto.webp' },
