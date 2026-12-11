@@ -19,11 +19,11 @@ const launches = [["Rubia", ["data:image/webp;base64,UklGRkwNAABXRUJQVlA4IEANAAB
 
 const BANNERS = [
   {img:'banner-combo-2oculos.jpg',tag:'Lunah Collection',h:'Dois olhares,<br>um mesmo <em>estilo</em>',p:'2 óculos por R$189. Frete grátis para todo o Brasil.',cta:'Ver combo',msg:'Olá! Quero o combo 2 óculos por R$189.'},
-  {img:'banner-combo-oculos-pulseira.jpg',tag:'Lunah Atelier',h:'O presente<br><em>completo</em>',p:'Óculos + Pulseira Olho de Tigre por R$149.',cta:'Montar combo',msg:'Olá! Quero o combo Óculos + Pulseira por R$149.'},
+  {img:'banner-hero-oculos-pulseira.jpg',tag:'Lunah Atelier',h:'O presente<br><em>completo</em>',p:'Óculos + Pulseira Olho de Tigre por R$149.',cta:'Montar combo',msg:'Olá! Quero o combo Óculos + Pulseira por R$149.'},
   {img:'banner-atelier-pulseiras.jpg',tag:'Lunah Atelier',h:'Energia que<br><em>transforma</em>',p:'Pulseiras com pedras naturais. R$69 ou em até 12x.',cta:'Ver pulseiras',msg:'Olá! Quero conhecer as pulseiras Lunah Atelier.'},
   {img:'banner-colors-sunrise.jpg',tag:'Lunah Colors',h:'Cores que<br><em>definem</em> você',p:'Lentes coloridas e armações sem aro com presença.',cta:'Descobrir',msg:'Olá! Quero conhecer a linha Lunah Colors.'},
   {img:'banner-grade-oculos.jpg',tag:'Lunah Vision',h:'Grau com<br><em>sofisticação</em>',p:'Armações de grau com design editorial Lunah.',cta:'Ver Vision',msg:'Olá! Quero conhecer a Lunah Vision.'},
-  {img:'banner-2pulseiras.jpg',tag:'Essências',h:'Escolha sua<br><em>energia</em>',p:'2 pulseiras por R$129. Amor que acolhe.',cta:'Escolher',msg:'Olá! Quero o combo 2 pulseiras por R$129.'},
+  {img:'banner-atelier-seda.jpg',tag:'Essências',h:'Escolha sua<br><em>energia</em>',p:'2 pulseiras por R$129. Amor que acolhe.',cta:'Escolher',msg:'Olá! Quero o combo 2 pulseiras por R$129.'},
 ];
 
 if (blackWeek) {
@@ -50,7 +50,7 @@ const glasses = [
   ['Luna II','Identidade Lunah','Lentes rosadas com formato marcante.','luna-ii-front','luna-ii-side','oval'],
   ['Aurus','Impacto','Lente vermelha: atitude e sofisticação.','aurus-front','aurus-side','quadrado'],
   ['Aurus II','Premium urbano','Linhas arquitetônicas e visual moderno.','aurus-ii-front','aurus-ii-side','quadrado'],
-  ['Solaris II','Leve e sofisticado','Translúcido em tons quentes e atemporal.','solaris-ii-front','solaris-ii-side','oval'],
+  ['Solaris II','Leve e sofisticado','Translúcido em tons quentes e atemporal.','solaris-ii-side','','oval'],
   ['Sunrise','Clássico','Tartaruga atemporal com lente degradê.','sunrise-front','sunrise-side','oval'],
   ['Aura','Presença','Tartaruga refinada com personalidade.','aura-front','aura-side','oval'],
   ['Gemini','Versátil','Preto clássico com linhas femininas.','gemini-front','gemini-side','oval'],
@@ -62,7 +62,7 @@ const glasses = [
   ['Nero','Sensual','Tom profundo e linhas fluidas.','nero-front','nero-side','oval'],
   ['Eclipse II','Design premium','Translúcido com haste geométrica.','eclipse-ii-front','eclipse-ii-side','oval'],
   ['Orion','Diferenciação','Formato octogonal fora do comum.','orion-front','orion-side','quadrado'],
-].map(([name,line,desc,f,s,shape])=>({type:'glasses',name,line,desc,shape,price:'<strong>R$99</strong> à vista<br>ou em até <strong>12x</strong>',bullets:['Proteção UV400','Acabamento premium','Design exclusivo Lunah'],images:[`${f}.jpg`,`${s}.jpg`]}));
+].map(([name,line,desc,f,s,shape])=>({type:'glasses',name,line,desc,shape,price:'<strong>R$99</strong> à vista<br>ou em até <strong>12x</strong>',bullets:['Proteção UV400','Acabamento premium','Design exclusivo Lunah'],images:[`${f}.jpg`,...(s?[`${s}.jpg`]:[])]}));
 
 const colors = [
   ['Nyra','Oval · Champagne','Oval sem aro com lente champagne minimalista.','nyra-front','nyra-side'],
